@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "faithfulness-guard"
+version = "0.1.0"
+description = "Fast 32M/8K local RAG faithfulness & hallucination detector powered by ONNX Runtime (no PyTorch required)."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "Christian Engel"}]
+requires-python = ">=3.9"
+dependencies = [
+    "huggingface-hub>=0.23.0",
+    "numpy>=1.24.0",
+    "onnxruntime>=1.18.0",
+    "tokenizers>=0.19.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+faithfulness-guard = "faithfulness_guard.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/protortyp/faithfulness-guard"
+Model = "https://huggingface.co/christianengel/faithfulness-guard-32m"
+Demo = "https://huggingface.co/spaces/christianengel/faithfulness-guard-32m-demo"
+
+[tool.setuptools.packages.find]
+where = ["src"]
