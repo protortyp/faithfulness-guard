@@ -15,7 +15,11 @@ Fast, local, PyTorch-free Python package & CLI for **`christianengel/faithfulnes
 ## Installation
 
 ```bash
-pip install git+https://github.com/protortyp/faithfulness-guard.git
+# Install CLI globally with uv:
+uv tool install git+https://github.com/protortyp/faithfulness-guard.git
+
+# Or add as a project dependency:
+uv add git+https://github.com/protortyp/faithfulness-guard.git
 ```
 
 ## Python Usage
@@ -60,8 +64,8 @@ faithfulness-guard \
 ## Development
 
 ```bash
-pip install -e ".[dev]"
-pytest
+uv sync --extra dev
+uv run pytest
 ```
 
 ## License
